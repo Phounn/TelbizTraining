@@ -1,0 +1,21 @@
+services:
+  couchbase:
+    image: couchbase:enterprise-7.6.2
+    container_name: couchbase
+    ports:
+      - "8091-8096:8091-8096"   # Web UI (8091) + service ports
+      - "11210:11210"           # Data service (SDK connections)
+    environment:
+      - COUCHBASE_ADMINISTRATOR_USERNAME=admin
+      - COUCHBASE_ADMINISTRATOR_PASSWORD=password123
+    volumes:
+      - couchbase_data:/opt/couchbase/var
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8091/ui/index.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  couchbase_data:
+  postgres_data:
