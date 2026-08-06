@@ -1,11 +1,15 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="docker-compose.yml" />
+    <File Path="ReadMe.md" />
   </Folder>
   <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="Blog/Blog.csproj" />
   <Project Path="FrontEnd/frontend.esproj">
     <Build />
     <Deploy />
   </Project>
+  <Project Path="Shared/Shared.csproj" />
   <Project Path="User/User.csproj" />
 </Solution>
