@@ -3,6 +3,7 @@
     <File Path=".gitignore" />
     <File Path="docker-compose.yml" />
     <File Path="ReadMe.md" />
+    <File Path="ReadMe_Url.md" />
   </Folder>
   <Project Path="ApiGateway/ApiGateway.csproj" />
   <Project Path="Blog/Blog.csproj" />
@@ -10,6 +11,6 @@
     <Build />
     <Deploy />
   </Project>
+  <Project Path="Identity/Identity.csproj" Id="fce01ad9-859b-4a77-8de8-f8cb18d76b6b" />
   <Project Path="Shared/Shared.csproj" />
-  <Project Path="User/User.csproj" />
 </Solution>

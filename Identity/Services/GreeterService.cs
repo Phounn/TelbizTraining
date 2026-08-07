@@ -1,6 +1,6 @@
 using Grpc.Core;
 
-namespace User.Services
+namespace Identity.Services
 {
     public class GreeterService(ILogger<GreeterService> logger) : Greeter.GreeterBase
     {

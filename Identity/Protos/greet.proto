@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-option csharp_namespace = "User";
+option csharp_namespace = "Identity";
 
 package greet;
 
