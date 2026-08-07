@@ -40,25 +40,6 @@ attributes, no persistence dependencies — so the storage layer picks its own J
 repositories are added. Each carries a `Type` discriminator, since Couchbase keeps mixed document
 types in one bucket and N1QL queries filter on it. Document keys follow `{type}::{id}`.
 
-### `User` — `Shared/Entities/User.cs`
-
-Document key `user::{Id}`, built by the `User.KeyFor(id)` helper. Type constant: `User.DocumentType`.
-
-| Property | Type | Notes |
-| --- | --- | --- |
-| `Id` | `string` | GUID string, generated on construction |
-| `Type` | `string` | Always `"user"` |
-| `Username` | `string` | Unique login handle |
-| `Email` | `string` | Unique |
-| `PasswordHash` | `string` | Hash only — plain text is never stored or returned |
-| `DisplayName` | `string` | Shown on posts and profiles |
-| `Bio` | `string?` | Optional |
-| `AvatarUrl` | `string?` | Optional |
-| `Role` | `UserRole` | `Reader` (default), `Author`, `Admin` |
-| `IsActive` | `bool` | Defaults to `true`; deactivation instead of hard delete |
-| `CreatedAt` | `DateTimeOffset` | UTC, set on construction |
-| `UpdatedAt` | `DateTimeOffset` | UTC, refreshed on every write |
-
 ### `BlogPost` — `Shared/Entities/BlogPost.cs`
 
 Document key `blog::{Id}`. Unlike `User`, this entity exposes no `DocumentType` constant and no
