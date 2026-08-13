@@ -1,3 +1,4 @@
+using Blog.Repositories;
 using Blog.Services;
 using Couchbase.Extensions.DependencyInjection;
 using Couchbase.KeyValue;
@@ -14,17 +15,39 @@ builder.Services.AddCouchbase(client =>
     client.ConnectionString = couchBaseDbConf!.ConnectionString;
     client.WithPasswordAuthentication(couchBaseDbConf!.UserName, couchBaseDbConf!.Password);
 });
+builder.Services.AddSingleton<IBlogRepo, BlogRepo>();
 var app = builder.Build();
-
 // Configure the HTTP request pipeline.
+
 app.MapGrpcService<GreeterService>();
-app.MapGet("/users", async (IBucketProvider bucket) =>
+
+app.MapGet("/blog", async (IBlogRepo repo) =>
 {
-    var _bucket = await bucket.GetBucketAsync("telbiztraining");
-    var _scope = await _bucket.ScopeAsync("blog");
-    var cmd = "SELECT t.* FROM author t";
-    var result = await _scope.QueryAsync<ModelWTF>(cmd);
+
+    var blogs = new BlogPost()
+    {
+        Id = "001",
+        Content = "This is a sample blog post content.",
+    };
+
+    var result = await repo.ListBlogsAsync();
+
     return result;
+
+});
+app.MapDelete("/blog", async (IBlogRepo repo) =>
+{
+
+    var blogs = new BlogPost()
+    {
+        Id = "001",
+        Content = "This is a sample blog post content.",
+    };
+
+    var result = await repo.ListBlogsAsync();
+
+    return result;
+
 });
 
 app.Run();
